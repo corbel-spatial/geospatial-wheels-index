@@ -4,8 +4,9 @@ version = "0.1.0"
 description = "Generate a pip simple index from cgohlke/geospatial-wheels"
 requires-python = ">=3.11"
 dependencies = [
-    "pandas>=3.0.6",
+    "node-semver>=0.9.1",
+    "pandas==3.1.2",
     "pygithub>=2.10.0",
-    "semver>=3.1.0",
+    "semver>=3.2.0",
 ]
 optional-dependencies = {dev = ["myst-parser", "nbsphinx", "notebook", "pandas-stubs", "pydata-sphinx-theme", "pytest", "ruff", "sphinx", "sphinx-copybutton", "uv"]}
