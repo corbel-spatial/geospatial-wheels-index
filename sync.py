@@ -116,7 +116,7 @@ def build_repo(pkgs: dict[str, list], pth="./simple"):
         json.dump(pkgs, f, indent=4)
 
     index_links = []
-    for name, pkg in pkgs:
+    for name, pkg in pkgs.items():
         index_links.append(f'<a href="{name}/index.html">{name}</a>')
 
         os.mkdir(os.path.join(pth, name))
