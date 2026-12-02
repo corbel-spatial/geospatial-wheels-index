@@ -13,7 +13,7 @@ def packages() -> dict:
 
 def test_repo(packages, pth="./simple"):
     subprocess.run(
-        ["uv", "pip", "install", "--default-index", "./simple", "--no-deps", "gdal"]
+        ["uv", "pip", "install", "--default-index", "./simple", "--no-deps", "gdal"], check=False
     )
 
     packages = list(packages.keys())
@@ -31,7 +31,7 @@ def test_repo(packages, pth="./simple"):
             "./simple",
             "--no-deps",
         ]
-        + packages
+        + packages, check=False
     )
 
-    subprocess.run(["uv", "pip", "uninstall"] + packages)
+    subprocess.run(["uv", "pip", "uninstall"] + packages, check=False)

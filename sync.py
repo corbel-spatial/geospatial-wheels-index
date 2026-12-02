@@ -14,7 +14,7 @@ def get_packages() -> dict[str, list]:
     repo = g.get_repo(SRC_REPO)
     releases = repo.get_releases()
 
-    wheels = list()
+    wheels = []
 
     for release in releases:
         # tag = release.tag_name
@@ -84,12 +84,12 @@ def get_packages() -> dict[str, list]:
     assets = assets.to_dict("records")
 
     package_names = {pkg["distribution"].lower() for pkg in assets}
-    package_names = sorted(list(package_names))
+    package_names = sorted(package_names)
 
-    pkgs = dict()
+    pkgs = {}
     for package in package_names:
         if package not in pkgs:
-            pkgs[package] = list()
+            pkgs[package] = []
         for asset in assets:
             if asset["distribution"].lower() == package.lower():
                 pkgs[package].append(asset["whl_url"])
@@ -109,15 +109,14 @@ def build_repo(pkgs: dict[str, list], pth="./simple"):
     with open(os.path.join(pth, "index.txt"), "w") as f:
         print(os.path.join(pth, "index.txt"))
         for name, urls in pkgs.items():
-            for url in urls:
-                f.write(url + "\n")
+            f.writelines(url + "\n" for url in urls)
 
     with open(os.path.join(pth, "index.json"), "w") as f:
         print(os.path.join(pth, "index.json"))
         json.dump(pkgs, f, indent=4)
 
-    index_links = list()
-    for name in pkgs.keys():
+    index_links = []
+    for name, pkg in pkgs:
         index_links.append(f'<a href="{name}/index.html">{name}</a>')
 
         os.mkdir(os.path.join(pth, name))
@@ -134,11 +133,10 @@ def build_repo(pkgs: dict[str, list], pth="./simple"):
                         <hr>
                 """
             )
-            for asset in pkgs[name]:
-                f.write(f'<a href="{asset}">{asset.split("/")[-1].lower()}</a><br/>')
+            f.writelines(f'<a href="{asset}">{asset.split("/")[-1].lower()}</a><br/>' for asset in pkg)
 
             f.write(
-                f"""
+                """
                   <hr>
                   <table width=100% border=0><tr>
                     <td style="text-align:left;"><a href="../index.html")">&larr; Back</a></td>
@@ -152,7 +150,7 @@ def build_repo(pkgs: dict[str, list], pth="./simple"):
     with open(os.path.join(pth, "index.html"), "w") as f:
         print(os.path.join(pth, "index.html"))
         f.write(
-            f"""
+            """
             <!DOCTYPE html>
             <html>
               <body>
